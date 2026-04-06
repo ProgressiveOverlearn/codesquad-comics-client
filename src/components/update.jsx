@@ -1,23 +1,49 @@
+import booksData from '../data/books';
+import { useEffect, useState } from 'react';
+let id = booksData[0]._id;
+console.log(id); // to confirm the correct object id is connected to the variable
+
 function Update() {
+
+        const handleFormSubmit = (event) => {
+        event.preventDefault(); //prevent default behavior of form after submission
+        console.log("Method ran successfully!"); // confirm the method ran
+        console.log("Title:", event.target.title.value);
+        console.log("Author:", event.target.author.value);
+        console.log("Publisher:", event.target.publisher.value);
+        console.log("Genre:", event.target.genre.value);
+        console.log("Pages:", event.target.pages.value);
+        console.log("Rating:", event.target.rating.value);
+        console.log("Synopsis:", event.target.synopsis.value);
+  };
+    //hold data for book
+    const [book, setBook] = useState({});
+
+    // finding the book with an array method to match the id after render
+    useEffect(() => {
+        const foundBook = booksData.find((book) => book._id === id);
+        setBook(foundBook);
+  }, []);
+
     return (
         <div className="main-content">
             <main>
                 <h1>UPDATE COMIC</h1>
 
-                <form>
+                <form onSubmit={handleFormSubmit}>
                     <div className="form-fields">
                         <label htmlFor="title">Title:</label>
-                        <input type="text" id="title" name="title" placeholder="title value stored in the database"/><br/><br/>
+                        <input type="text" id="title" name="title" placeholder="title value stored in the database" required/><br/><br/>
                     </div>
 
                     <div className="form-fields">
                         <label htmlFor="author">Author:</label>
-                        <input type="text" id="author" name="author" placeholder="author value stored in the database"/><br/><br/>
+                        <input type="text" id="author" name="author" placeholder="author value stored in the database" required/><br/><br/>
                     </div>
 
                     <div className="form-fields">
                         <label htmlFor="publisher" name="publisher">Publisher:</label>
-                        <select htmlFor="publisher">
+                        <select id="publisher" name="publisher" defaultValue="" required>
                             <option value="boom box">BOOM! Box</option>
                             <option value="dc comics">DC Comics</option>
                             <option value="harry abrams">Harry N. Abrams</option>
@@ -33,22 +59,22 @@ function Update() {
 
                     <div className="form-fields">
                         <label htmlFor="genre">Genre:</label>
-                        <input type="text" id="genre" name="genre" placeholder="genre data stored in the database"/><br/><br/>
+                        <input type="text" id="genre" name="genre" placeholder="genre data stored in the database" required/><br/><br/>
                     </div>
 
                     <div className="form-fields">
                         <label htmlFor="pages">Number of pages:</label>
-                        <input type="number" id="pages" name="pages" placeholder="255"/><br/><br/>
+                        <input type="number" id="pages" name="pages" placeholder="255" required/><br/><br/>
                     </div>
 
                     <div className="form-fields">
                         <label htmlFor="rating">Rating:</label>
-                        <input type="rating" id="rating" name="rating" placeholder="5"/><br/><br/>
+                        <input type="number" id="rating" name="rating" placeholder="5" required/><br/><br/>
                     </div>
 
                     <div className="form-fields">
                         <label htmlFor="synopsis">Synopsis:</label>
-                        <textarea id="synopsis" name="synopsis" placeholder="synopsis value stored in the database"></textarea><br/><br/><br/>
+                        <textarea id="synopsis" name="synopsis" placeholder="synopsis value stored in the database" required></textarea><br/><br/><br/>
                     </div>
                     <br/>
                     <div className="center-button">

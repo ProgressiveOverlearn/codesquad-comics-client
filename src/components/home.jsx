@@ -1,7 +1,17 @@
 // Importing data for the component to use
 import booksData from '../data/books';
+import { useState, useEffect } from 'react';
+
 
 function Home() {
+
+    const [books, setBooks] = useState([]);
+
+    // set the books to the imported data after render
+    useEffect(() => {
+    setBooks(booksData);
+  }, []);
+
     return (
         <div className="main-content">
             <main>
@@ -14,7 +24,7 @@ function Home() {
                 
                 {/* Map arrow function to take each instance of the books object and create a container and elements to hold the information with attributes for each comic */}
                 <div className="flex-comics">
-                    {booksData.map((book) => (
+                    {books.map((book) => (
                     // For each comic, give them id so they can be uniquely identified
                     <div key={book._id} className="index-flex-comic">
                         <p>

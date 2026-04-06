@@ -1,7 +1,16 @@
 // Importing data for the component to use
 import booksData from '../data/books';
+import { useState, useEffect } from 'react';
 
 function Admin() {
+
+    const [books, setBooks] = useState([]);
+
+    // set the books to the imported data after render
+    useEffect(() => {
+    setBooks(booksData);
+  }, []);
+    
     return (
         <div className="main-content">
             <main>
@@ -21,8 +30,8 @@ function Admin() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {booksData.map((book) => (
-                                <tr>
+                                {books.map((book) => (
+                                <tr key={book._id}>
                                     <td className="admin-table-book-titles">{book.title}</td>
                                     <td><button className="blue-button">EDIT</button></td>
                                     <td><button className="yellow-button">DELETE</button></td>

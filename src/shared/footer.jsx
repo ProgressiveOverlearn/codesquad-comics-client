@@ -25,7 +25,7 @@ function Footer() {
 
                 <div className="nav-footer-column">
                     <h3>A PRODUCT OF</h3>
-                    <a href="https://www.codesquad.org" target="_blank" rel="noopener noreferrer"><img class="footer-logo" src="images/CodeSquad-logo.jpg" alt="logo of codesquad"/></a>
+                    <a href="https://www.codesquad.org" target="_blank" rel="noopener noreferrer"><img className="footer-logo" src="images/CodeSquad-logo.jpg" alt="logo of codesquad"/></a>
                 </div>
             </div>
         </footer>

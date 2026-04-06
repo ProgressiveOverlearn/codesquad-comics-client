@@ -1,4 +1,4 @@
-function Header() {
+function Header({user, setUser}) {
     return (
         <header className="header-flex">
             <a href="index.html"><img className="header-logo" src="images/CodeSquad-Comics-logo.jpg" alt="logo of codesquad comics"/></a>

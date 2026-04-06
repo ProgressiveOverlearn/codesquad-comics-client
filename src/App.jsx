@@ -15,17 +15,22 @@ import Footer from './shared/footer';
 // import heroImg from './assets/hero.png'
 // import './App.css'
 
+// Importing libraries
+import { useState } from 'react';
+
 function App() {
+
+  const [user, setUser] = useState([]);
 
   return (
     <div className='App'>
-      <Header />
+      <Header user={user} setUser={setUser}/>
       <About />
       <Admin />
       <Create />
       <Home />
-      <Login />
-      <Signup />
+      <Login user={user} setUser={setUser}/>
+      <Signup user={user} setUser={setUser}/>
       <Update />
       <Footer />
     </div>
