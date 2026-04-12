@@ -8,8 +8,23 @@ function Admin() {
 
     // set the books to the imported data after render
     useEffect(() => {
-    setBooks(booksData);
-  }, []);
+        // setBooks(booksData);
+        fetch("https://course-project-codesquad-comics-server.onrender.com/api/books")
+        .then(response => response.json())
+            .then(data => {
+                console.log(data) // checking to see where to locate the books object
+                setBooks(data.data.books) // set books to the data in the books object from the api link
+            })
+            .catch(error => console.error(error));
+    }, []);
+    
+    const deleteBook = (bookId) => {
+        fetch(`https://course-project-codesquad-comics-server.onrender.com/api/books/delete/${bookId}`, {
+            method: "delete",
+        })
+            .then(data => console.log(data)) // we must do something with the id later. probably match it with our entry to each of theirs to delete the book
+            .catch(error => console.error(error));
+    };
     
     return (
         <div className="main-content">
@@ -33,9 +48,9 @@ function Admin() {
                                 {books.map((book) => (
                                 <tr key={book._id}>
                                     <td className="admin-table-book-titles">{book.title}</td>
-                                    <td><button className="blue-button">EDIT</button></td>
-                                    <td><button className="yellow-button">DELETE</button></td>
-                                    </tr>
+                                    <td><button><a href="/update" className="blue-button">EDIT</a></button></td>
+                                        <td><button onClick={() => deleteBook(book._id)} className="yellow-button">DELETE</button></td>
+                                    </tr> // arrow function to WAIT until the button is CLICKED to do something
                                 ))}
                                 {/* <tr>
                                     <td className="admin-table-book-titles">Batman: The Dark Knight Returns</td>

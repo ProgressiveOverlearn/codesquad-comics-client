@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 function Create() {
+    // allows the user to navigate to another page after form submission
+    const navigate = useNavigate();
 
     const handleFormSubmit = (event) => {
         event.preventDefault(); //prevent default behavior of form after submission
@@ -10,13 +14,39 @@ function Create() {
         console.log("Pages:", event.target.pages.value);
         console.log("Rating:", event.target.rating.value);
         console.log("Synopsis:", event.target.synopsis.value);
-  };
+
+        // object of body. Use this to carry the info submitted from the form.
+        const body = {
+        title: event.target.title.value,
+        author: event.target.author.value,
+        publisher: event.target.publisher.value,
+        genre: event.target.genre.value,
+        pages: event.target.pages.value,
+        rating: event.target.rating.value,
+        synopsis: event.target.synopsis.value
+        }
+        
+        // fetching an url to send new data to it. The data is formatted into JSON to be sent to the server. The body is the data we want to send to the server to add our new book :)
+        fetch("https://course-project-codesquad-comics-server.onrender.com/api/books/create", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+            },
+            body: JSON.stringify(body),
+        })
+            .then(response => response.json()) // create a response to add the new book
+            .then(data => {
+                console.log(data);
+                navigate("/admin"); // move to the admin page. should also see the new books there.
+            }) // log into the console the new book entered, aka success
+            .catch(error => console.error(error)) // throw an error if an issue occurred
+};
 
     return (
         <div className="main-content">
             <main>
                 <h1>CREATE NEW COMIC</h1>
-
+                {/* form with handler function to handle the submission */}
                 <form onSubmit={handleFormSubmit}>
                     <div className="form-fields">
                         <label htmlFor="title">Title:</label>

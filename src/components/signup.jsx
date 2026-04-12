@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 function Signup({ user, setUser }) {
+
+    const navigate = useNavigate();
 
     const handleFormSubmit = (event) => {
         event.preventDefault(); //prevent default behavior of form after submission
@@ -7,6 +11,31 @@ function Signup({ user, setUser }) {
         console.log("Last Name:", event.target.lastName.value);
         console.log("Email:", event.target.email.value);
         console.log("Password:", event.target.password.value);
+
+        // info to submit after trying to log in
+        const body = {
+            firstName: event.target.firstName.value,
+            lastName: event.target.lastName.value,
+            email: event.target.email.value,
+            password: event.target.password.value,
+        }
+         
+        // database url for signing up
+        fetch("https://course-project-codesquad-comics-server.onrender.com/signup", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json",
+            },
+            body: JSON.stringify(body),
+        })
+
+            // .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                localStorage.setItem("user", JSON.stringify(body)); // set the user to the combination of info provided
+                navigate("/admin");
+            })
+            .catch(error => console.error(error)) // throw an error if an issue occurred
     };
     
     return (

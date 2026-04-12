@@ -1,9 +1,15 @@
 import booksData from '../data/books';
 import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from "react-router-dom";
+
 let id = booksData[0]._id;
 console.log(id); // to confirm the correct object id is connected to the variable
 
 function Update() {
+
+    // allow us to build dynamic routing of what book to fetch to know what to view, then navigate to another page after a form
+    const { bookId } = useParams();
+    const navigate = useNavigate();
 
         const handleFormSubmit = (event) => {
         event.preventDefault(); //prevent default behavior of form after submission
@@ -21,8 +27,48 @@ function Update() {
 
     // finding the book with an array method to match the id after render
     useEffect(() => {
-        const foundBook = booksData.find((book) => book._id === id);
-        setBook(foundBook);
+
+        fetch(`https://course-project-codesquad-comics-server.onrender.com/api/books/${bookId}`)
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                setBook(data);
+            })
+            .catch(error => console.error(error)) // throw an error if an issue occurred
+        
+        // const foundBook = booksData.find((book) => book._id === id);
+        // setBook(foundBook);
+
+        // handler function to hold book info after form submission
+        const handleFormSubmit = (event) => {
+
+            const body = {
+                title: event.target.title.value,
+                author: event.target.author.value,
+                publisher: event.target.publisher.value,
+                genre: event.target.genre.value,
+                pages: event.target.pages.value,
+                rating: event.target.rating.value,
+                synopsis: event.target.synopsis.value
+            }
+
+            // put the url of the website with the book id, along with its info. it's converted into a string for JSON to be able to parse
+            fetch(`https://course-project-codesquad-comics-server.onrender.com/api/books/edit/${bookId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-type": "application/json",
+                },
+                body: JSON.stringify(body),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    setBook(data);
+                    navigate("/admin");
+                })
+                .catch(error => console.error(error));
+        }
+
   }, []);
 
     return (

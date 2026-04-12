@@ -9,7 +9,14 @@ function Home() {
 
     // set the books to the imported data after render
     useEffect(() => {
-    setBooks(booksData);
+        // setBooks(booksData);
+        fetch("https://course-project-codesquad-comics-server.onrender.com/api/books")
+            .then(response => response.json())
+            .then(data => {
+                console.log(data) // checking to see where to locate the books object
+                setBooks(data.data.books) // set books to the data in the books object from the api link
+            })
+            .catch(error => console.error(error));
   }, []);
 
     return (
